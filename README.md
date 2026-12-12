@@ -9,8 +9,8 @@ Everything runs on your machine. The only data that leaves it is what goes into 
 | Phase | What | State |
 |---|---|---|
 | 0 | Repo, fixtures, synthetic demo chat | done |
-| 1 | Parser: `.txt` export to DuckDB `messages` table | next |
-| 2 | Wrapped stats + Streamlit cards for one year (MVP) | planned |
+| 1 | Parser: `.txt` export to DuckDB `messages` table | done |
+| 2 | Wrapped stats + Streamlit cards for one year (MVP) | next |
 | 3+ | Retrieval index, summaries, ask-the-chat agent | later |
 
 ## Setup
@@ -30,6 +30,16 @@ python scripts/make_demo_chat.py            # -> data/demo/demo_chat.txt (gitign
 ```
 
 It is seeded and deterministic, with five invented members who each have habits for the Wrapped to find (a night owl, an emoji lover, a slow replier, someone who joins late, someone who leaves), plus recurring storylines like a yearly beach trip.
+
+## Parse a chat
+
+```bash
+python -m ingest.parser data/demo/demo_chat.txt     # -> data/chat.db, table `messages`
+pytest                                               # parser tests on the fake fixtures
+```
+
+The parser auto-detects iOS vs Android and day/month order, joins multiline
+messages, and tags each row as `text`, `media`, `deleted` or `system`.
 
 ## Using your own chat
 
