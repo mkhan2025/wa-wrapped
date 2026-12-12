@@ -1,0 +1,18 @@
+# Real chat data never leaves this machine
+data/
+*.db
+*.duckdb
+*.lance
+vectors/
+# Any real WhatsApp export dropped in by mistake
+WhatsApp Chat*.txt
+_chat.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.env
+.streamlit/secrets.toml

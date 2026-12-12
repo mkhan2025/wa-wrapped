@@ -1,0 +1,6 @@
+pandas>=2.2
+duckdb>=1.1
+streamlit>=1.40
+anthropic>=0.40
+emoji>=2.12
+pytest>=8.0
